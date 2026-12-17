@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARSA HTTP Server</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">M</div>
+      <div>
+        <h1>MARSA HTTP Server</h1>
+        <div id="breadcrumb" class="breadcrumb">/</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnNewFolder" class="btn btn-outline">+ Folder</button>
+      <label class="btn btn-green">
+        Upload File
+        <input type="file" id="fileInput" multiple hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="Cari file atau folder..." />
+      <select id="filterType">
+        <option value="all">Semua Jenis</option>
+        <option value="image">Foto</option>
+        <option value="video">Video</option>
+        <option value="doc">Dokumen</option>
+        <option value="folder">Folder</option>
+      </select>
+      <select id="sortBy">
+        <option value="name">Sort: Nama</option>
+        <option value="size">Sort: Ukuran</option>
+        <option value="date">Sort: Tanggal</option>
+      </select>
+      <button id="btnToggleView" class="btn btn-outline">Grid</button>
+    </div>
+
+    <div id="fileContainer" class="file-grid"></div>
+  </main>
+
+  <div id="previewModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="previewTitle">Preview</span>
+        <button id="closeModal" class="btn btn-outline">Tutup</button>
+      </div>
+      <div id="previewBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
